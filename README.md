@@ -1,46 +1,67 @@
-# AH Catering Management System
+# AH Catering Admin
 
-A comprehensive web-based application designed to streamline the operations of a catering business. This system allows for efficient management of events, quotations, inventory, billing, and reporting.
+Internal PHP admin for a catering desk: login, dashboard, events, quotations (with PDF), inventory, billing, and reports.
 
-## 🚀 Features
+`index.php` sends you to `dashboard.php` when a session exists, otherwise `login.php`. Login uses CSRF + `password_verify` against the `admin` table.
 
-- **Dashboard**: Get a bird's-eye view of your business performance and upcoming activities.
-- **Event Management**: Create, schedule, and track events seamlessly.
-- **Quotation System**: Generate professional quotations for clients. Easily create, view, edit, and download quotations as PDFs.
-- **Inventory Control**: Keep track of your stock levels and manage inventory items effectively.
-- **Billing & Invoicing**: Streamlined billing process with automated invoice generation.
-- **Reports**: Generate detailed reports to analyze business growth and financial performance.
-- **PDF Integration**: robust PDF generation for quotations and invoices using TCPDF.
+## Features
 
-## 🛠️ Technologies Used
+- Dashboard
+- Events and an event generator
+- Quotations: create, edit, view, PDF download/viewer (TCPDF)
+- Inventory items and event–inventory links
+- Billing
+- Reports
 
-- **Backend**: PHP
-- **Frontend**: HTML, CSS, JavaScript
-- **Database**: MySQL
-- **PDF Engine**: TCPDF
+Schema (see `database/schema.sql`) includes `admin`, `inventory_items`, `events`, `event_inventory`, `quotations`, plus views and triggers.
 
-## 📦 Installation & Setup
+## Stack
 
-1.  **Clone the Repository**
-    ```bash
-    git clone https://github.com/Matloob11/AH-catering-admin-managment.git
-    ```
+- PHP + PDO
+- MySQL
+- Bootstrap 5
+- TCPDF in `TCPDF-main/`
 
-2.  **Server Setup**
-    - Ensure you have XAMPP, WAMP, or any PHP server environment installed.
-    - Place the project folder in your `htdocs` or `www` directory.
+## Database
 
-3.  **Database Configuration**
-    - Create a new MySQL database (e.g., `ah_catering`).
-    - Update the database credentials in `config/database.php`.
-    - Import the initial database schema (if available in `database/` or run `create_tables.php` if applicable).
+`config/database.php` defaults to:
 
-4.  **Run the Application**
-    - Open your browser and navigate to `http://localhost/AH-CATERING/AH-CATERING`.
+| Setting | Default in repo |
+| --- | --- |
+| Database | `ah_cateringkiro` |
+| User | `root` |
+| Password | empty |
+| Ports tried | 3306, then 3307 |
 
-## 👨‍💻 Author
+Create that database (or change the name) and import `database/schema.sql`, or run `create_tables.php` if you use that path. Change user/password before any network-facing install. There is no `.env`.
 
-**Made by Matloob**
+## Setup
 
----
-© 2026 AH Catering. All Rights Reserved.
+1. Clone into a PHP web root (XAMPP `htdocs`, WAMP `www`, or nginx).
+2. Import the schema.
+3. Edit `config/database.php`.
+4. Browse the folder URL, for example:
+
+```text
+http://localhost/AH-catering-admin-managment/
+```
+
+The older “AH-CATERING/AH-CATERING” path only applies if you nested the folder that way.
+
+## Layout
+
+```text
+index.php  login.php  dashboard.php
+events.php  event_generator.php
+quotations.php  quotation_edit.php  …
+inventory.php  billing.php  reports.php
+config/database.php
+database/schema.sql
+includes/
+assets/
+TCPDF-main/
+```
+
+## License
+
+Internal / see repository.
